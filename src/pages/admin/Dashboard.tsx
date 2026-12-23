@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
 import { dollars, today, totals, type SummaryRow } from '@/lib/books'
 import { ErrorNote, must, Table, Title } from './shared'
+import { fetchInbox } from './fetchInbox'
 
 const TIERS = ['free', 'toolkit', 'pro', 'done_for_you']
 
@@ -27,9 +28,11 @@ export function Dashboard() {
     },
   })
 
+  const inbox = useQuery({ queryKey: ['admin', 'inbox'], queryFn: fetchInbox })
+  const waiting = inbox.data?.filter((c) => !c.from_admin).length ?? 0
+
   if (!data) return <ErrorNote error={error} />
 
-  const months = [...new Set(data.summary.map((r) => r.month))].sort().reverse()
   const cards = [
     { label: 'This month', t: totals(data.summary.filter((r) => r.month === month)) },
     { label: `${year} so far`, t: totals(data.summary) },
@@ -38,6 +41,13 @@ export function Dashboard() {
   return (
     <>
       <Title>Dashboard</Title>
+      {waiting > 0 && (
+        <p className="mb-6 border border-gold bg-paper-warm p-4">
+          <Link to="/admin/messages" className="text-link">
+            {waiting === 1 ? '1 family is' : `${waiting} families are`} waiting for your reply
+          </Link>
+        </p>
+      )}
       <div className="grid gap-6 lg:grid-cols-2">
         {cards.map(({ label, t }) => (
           <section key={label} className="border border-gold/40 bg-paper-warm p-6">
@@ -62,28 +72,18 @@ export function Dashboard() {
         ))}
       </div>
 
-      <h2 className="mb-4 mt-12 text-2xl">Month by month</h2>
-      <Table head={['Month', 'Revenue', 'Donations', 'Expenses', 'Profit / loss']} empty="Nothing recorded this year yet.">
-        {months.map((m) => {
-          const t = totals(data.summary.filter((r) => r.month === m))
-          return (
-            <tr key={m}>
-              <td>{m}</td>
-              <td>{dollars(t.revenue)}</td>
-              <td>{dollars(t.donation)}</td>
-              <td>{dollars(t.expense)}</td>
-              <td>{dollars(t.net)}</td>
-            </tr>
-          )
-        })}
-      </Table>
+      <p className="mt-4">
+        <Link to="/admin/finances" className="text-link">
+          Open Finances
+        </Link>
+      </p>
 
       <h2 className="mb-4 mt-12 text-2xl">Waiting to be paid</h2>
       <Table head={['Invoice', 'Client', 'Due', 'Amount']} empty="No unpaid invoices.">
         {data.open.map((i) => (
           <tr key={i.id}>
             <td>
-              <Link to="/admin/invoices" className="text-link">
+              <Link to="/admin/finances/invoices" className="text-link">
                 #{i.number}
               </Link>
             </td>
@@ -96,7 +96,7 @@ export function Dashboard() {
         ))}
       </Table>
 
-      <h2 className="mb-4 mt-12 text-2xl">Accounts</h2>
+      <h2 className="mb-4 mt-12 text-2xl">Accounts by plan</h2>
       <dl className="flex flex-wrap gap-8">
         {data.members.map(([tier, count]) => (
           <div key={tier}>

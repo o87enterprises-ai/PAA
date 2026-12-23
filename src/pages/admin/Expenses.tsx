@@ -166,6 +166,7 @@ export function Expenses() {
   })
 
   async function viewReceipt(path: string) {
+    if (import.meta.env.VITE_DEMO) return alert('Receipt pictures aren’t kept in the demo. The real site stores them.')
     const tab = window.open('', '_blank') // opened now so it isn't blocked as a pop-up
     const { data } = await supabase.storage.from('receipts').createSignedUrl(path, 300)
     if (tab && data) tab.location.href = data.signedUrl

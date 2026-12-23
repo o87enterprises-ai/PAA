@@ -5,6 +5,7 @@ import type { Tier } from '@/lib/types'
 export function useSubscription() {
   const [tier, setTier] = useState<Tier>('free')
   const [signedIn, setSignedIn] = useState(false)
+  const [isOwner, setIsOwner] = useState(false)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -18,16 +19,18 @@ export function useSubscription() {
       setSignedIn(!!user)
       if (!user) {
         setTier('free')
+        setIsOwner(false)
         setLoading(false)
         return
       }
       const { data } = await supabase
         .from('profiles')
-        .select('subscription_tier')
+        .select('subscription_tier,role')
         .eq('id', user.id)
         .single()
       if (cancelled) return
       setTier((data?.subscription_tier as Tier) ?? 'free')
+      setIsOwner(data?.role === 'admin')
       setLoading(false)
     }
 
@@ -42,5 +45,11 @@ export function useSubscription() {
   }, [])
 
   const isPaid = tier === 'toolkit' || tier === 'pro' || tier === 'done_for_you'
-  return { tier, isPaid, signedIn, loading }
+  // the one "your own area" link used by every menu
+  const account = !signedIn
+    ? { to: '/login?next=/app', label: 'Sign in' }
+    : isOwner
+      ? { to: '/admin', label: 'Admin portal' }
+      : { to: '/app', label: 'My portal' }
+  return { tier, isPaid, signedIn, isOwner, account, loading }
 }

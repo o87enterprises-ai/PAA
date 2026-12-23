@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Navigate, NavLink, Outlet } from 'react-router-dom'
+import { Link, Navigate, NavLink, Outlet } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
 import { Button } from '@/components/ui/Button'
@@ -7,11 +7,10 @@ import { cn } from '@/lib/cn'
 import { must, smallButton } from './shared'
 
 const SECTIONS = [
-  { to: '/admin', label: 'Dashboard', end: true },
-  { to: '/admin/expenses', label: 'Expenses' },
-  { to: '/admin/income', label: 'Income' },
-  { to: '/admin/invoices', label: 'Invoices' },
-  { to: '/admin/reports', label: 'Profit & loss' },
+  { to: '/admin', label: 'Dashboard' },
+  { to: '/admin/finances', label: 'Finances' },
+  { to: '/admin/messages', label: 'Messages' },
+  { to: '/admin/sessions', label: 'Live classes' },
   { to: '/admin/library', label: 'Library' },
   { to: '/admin/directory', label: 'Directory' },
 ]
@@ -39,7 +38,7 @@ export function AdminShell() {
 
   const signOut = async () => {
     await supabase.auth.signOut()
-    window.location.assign('/')
+    window.location.assign(import.meta.env.VITE_DEMO ? '#/' : '/')
   }
 
   if (isLoading) return <div className="min-h-screen" aria-busy="true" />
@@ -47,7 +46,7 @@ export function AdminShell() {
   if (role !== 'admin')
     return (
       <main className="mx-auto max-w-md px-6 py-28 text-center">
-        <h1 className="text-3xl">Owner area</h1>
+        <h1 className="text-3xl">Admin portal</h1>
         <p className="mt-4 text-ink-soft">{error ? 'We couldn’t check your account. Please try again.' : 'This account doesn’t have access.'}</p>
         <Button onClick={signOut} className="mt-8">
           Sign out
@@ -58,19 +57,22 @@ export function AdminShell() {
   return (
     <div className="min-h-screen md:grid md:grid-cols-[14rem_1fr] print:block">
       <aside className="bg-forest-deep px-5 py-5 text-paper print:hidden">
-        <p className="eyebrow mb-4 text-gold">PAA admin</p>
-        <nav aria-label="Admin" className="flex gap-1 overflow-x-auto md:flex-col">
-          {SECTIONS.map(({ to, label, end }) => (
+        <p className="eyebrow mb-4 text-gold">Admin portal</p>
+        <nav aria-label="Admin" className="flex flex-wrap gap-1 md:flex-col">
+          {SECTIONS.map(({ to, label }) => (
             <NavLink
               key={to}
               to={to}
-              end={end}
+              end={to === '/admin'}
               className={({ isActive }) => cn('eyebrow whitespace-nowrap px-4 py-3 text-paper/75 hover:text-gold', isActive && 'bg-gold/15 text-gold')}
             >
               {label}
             </NavLink>
           ))}
         </nav>
+        <Link to="/" className="eyebrow mt-6 block px-4 text-paper/75 hover:text-gold">
+          Home
+        </Link>
         <Button variant="onDark" onClick={signOut} className={cn(smallButton, 'mt-6')}>
           Sign out
         </Button>

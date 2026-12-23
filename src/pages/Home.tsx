@@ -67,7 +67,7 @@ export function Home() {
             intro="Experience a revolutionary approach to special education advocacy powered by technology, real-time collaboration, and data-driven insights."
           />
         </Reveal>
-        <div className="mt-20 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-20 grid gap-6 md:grid-cols-2">
           {FEATURES.map((f) => (
             <Reveal key={f.title}>
               <Link

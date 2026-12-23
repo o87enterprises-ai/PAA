@@ -14,7 +14,7 @@ export function Login() {
     setStatus('sending')
     // Only allow same-site relative redirects
     const next = params.get('next')
-    const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next : '/library'
+    const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next : '/app'
     const { error } = await supabase.auth.signInWithOtp({
       email,
       options: { emailRedirectTo: `${window.location.origin}${safeNext}` },

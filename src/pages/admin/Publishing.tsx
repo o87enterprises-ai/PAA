@@ -64,3 +64,39 @@ export function AdminDirectory() {
     />
   )
 }
+
+export function AdminSessions() {
+  return (
+    <Records
+      table="sessions"
+      title="Live classes"
+      noun="session"
+      intro="Paste a Zoom, Meet or other meeting link. Turn on the waiting room there: anyone with a free account can see the link."
+      fields={[
+        { key: 'title', label: 'Title', required: true },
+        { key: 'starts_at', label: 'Starts (your time)', type: 'datetime-local', required: true },
+        { key: 'description', label: 'Description', type: 'textarea', wide: true },
+        { key: 'join_url', label: 'Join link (https://…)', type: 'url', wide: true },
+        {
+          key: 'audience',
+          label: 'Who can see it',
+          options: [
+            { value: 'members', label: 'Free account holders' },
+            { value: 'public', label: 'Everyone' },
+          ],
+        },
+        { key: 'published', label: 'Published', type: 'checkbox' },
+      ]}
+      columns={[
+        { head: 'Title', show: (r) => String(r.title) },
+        { head: 'Starts', show: (r) => new Date(String(r.starts_at)).toLocaleString() },
+        { head: 'Who', show: (r) => (r.audience === 'public' ? 'Everyone' : 'Accounts') },
+        { head: 'Status', show: (r) => (r.published ? 'Published' : 'Draft') },
+      ]}
+      errors={{
+        session_youtube_is_public: 'YouTube links must be visible to everyone: its rules don’t allow requiring a sign-in to watch.',
+        join_url_check: 'The join link must start with https://',
+      }}
+    />
+  )
+}

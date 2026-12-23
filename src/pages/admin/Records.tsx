@@ -7,7 +7,7 @@ import { ErrorNote, Field, must, smallButton, Table, Title } from './shared'
 export interface FieldSpec {
   key: string
   label: string
-  type?: 'text' | 'email' | 'url' | 'textarea' | 'checkbox'
+  type?: 'text' | 'email' | 'url' | 'textarea' | 'checkbox' | 'datetime-local'
   options?: { value: string; label: string }[]
   /** Free text with these as suggestions. */
   suggestions?: string[]
@@ -18,7 +18,7 @@ export interface FieldSpec {
 type Row = Record<string, string | boolean | null> & { id: string }
 
 interface Props {
-  table: 'content' | 'resources'
+  table: 'content' | 'resources' | 'sessions'
   title: string
   intro: string
   noun: string
@@ -28,18 +28,25 @@ interface Props {
   errors?: Record<string, string>
 }
 
+/** A stored timestamp as the local "YYYY-MM-DDTHH:mm" a datetime-local input expects. */
+const localInput = (iso: string) => {
+  const d = new Date(iso)
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16)
+}
+
 const initial = (f: FieldSpec) => (f.type === 'checkbox' ? false : (f.options?.[0].value ?? ''))
 
 function RecordForm({ row, onDone, table, fields, noun, errors = {} }: Props & { row: Row | null; onDone: () => void }) {
   const client = useQueryClient()
   const [form, setForm] = useState<Record<string, string | boolean>>(() =>
-    Object.fromEntries(fields.map((f) => [f.key, row ? (row[f.key] ?? (f.type === 'checkbox' ? false : '')) : initial(f)])),
+    Object.fromEntries(fields.map((f) => [f.key, row ? (f.type === 'datetime-local' && row[f.key] ? localInput(String(row[f.key])) : (row[f.key] ?? (f.type === 'checkbox' ? false : ''))) : initial(f)])),
   )
 
   const save = useMutation({
     mutationFn: async () => {
       // Empty text is stored as null so optional columns stay empty
       const values = Object.fromEntries(Object.entries(form).map(([k, v]) => [k, typeof v === 'string' ? v.trim() || null : v]))
+      for (const f of fields) if (f.type === 'datetime-local' && values[f.key]) values[f.key] = new Date(String(values[f.key])).toISOString()
       await must(row ? supabase.from(table).update(values as never).eq('id', row.id) : supabase.from(table).insert(values as never))
     },
     onSuccess: () => {

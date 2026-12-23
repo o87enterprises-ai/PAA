@@ -58,7 +58,7 @@ export function Success() {
       )}
       <div className="mt-12">
         <Link to="/app" className={buttonClass('gold')}>
-          Go to dashboard
+          Go to my portal
         </Link>
       </div>
     </main>

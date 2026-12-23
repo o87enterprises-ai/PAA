@@ -36,9 +36,14 @@ Not in phase 1: emailing invoices, online invoice payment, Stripe fees, bank syn
 - One non-personalized AdSense slot on the library and directory, free accounts only, not beside crisis content.
 - Paid plans remain stubs until pricing is decided.
 
+## Phase 3, part 1 (built)
+- One written thread per family with the owner; families see only their own, messages can't be edited.
+  Polls every 15 seconds (Realtime only if that feels slow). No email notification yet.
+- Live sessions: title, time and a join link for any meeting service, public or account-only.
+- Still waiting on the video decision: paid lessons and in-site video.
+
 ## Later phases (decided direction, not built)
 - **Pricing:** undecided. Tiers stay as stubs.
 - **Video:** YouTube for free videos only (its terms forbid charging for embedded video); Bunny Stream for
   paid lessons; Zoom links for live classes and meetings. Confirm before building.
-- **Messaging:** Supabase Realtime.
 - **Ads:** Google AdSense for free accounts, never on crisis content. Verse8 is a games ad kit.

@@ -30,6 +30,16 @@ npm run build
    ```
    The admin area is at `/admin`.
 
+## Demo to send for review
+
+`npm run demo` writes `demo-dist/index.html`: the whole app in one file with made-up data. It opens in
+a computer browser with no setup or internet, and nothing typed in it leaves that browser. It is for
+reviewing the screens only; it does not test the real database rules, receipt reading or payments.
+
+To put it on a web link instead, `npm run demo:deploy` publishes it to Cloudflare Pages (`wrangler.jsonc`) on
+whichever account Wrangler is signed in to. **Anyone with the link can open it.**
+`npx wrangler pages project delete paa-demo` takes it down.
+
 ## Free accounts and ads
 
 Anyone can create a free account from the sign-in page. In `/admin`, add directory listings and library

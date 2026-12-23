@@ -1,7 +1,6 @@
 import {
   Brain,
   CalendarDays,
-  FileText,
   MessageSquare,
   ShieldCheck,
   Target,
@@ -66,14 +65,7 @@ export const FEATURES: Feature[] = [
     body: 'Advanced analytics review thousands of successful IEP cases to craft your optimal advocacy approach.',
     icon: Brain,
     tone: 'gold',
-    to: '/app',
-  },
-  {
-    title: 'Smart Document Management',
-    body: 'Auto-categorize, analyze, and track all special education paperwork with intelligent tagging and instant retrieval.',
-    icon: FileText,
-    tone: 'sage',
-    to: '/app/documents',
+    to: '/services',
   },
   {
     title: 'Intelligent Scheduling',
@@ -88,13 +80,6 @@ export const FEATURES: Feature[] = [
     icon: MessageSquare,
     tone: 'sage',
     to: '/app/messages',
-  },
-  {
-    title: 'Progress Visualization',
-    body: 'Holographic data displays show your child’s developmental trajectory and advocacy milestone achievements.',
-    icon: TrendingUp,
-    tone: 'gold',
-    to: '/app/progress',
   },
   {
     title: 'Rights Protection System',
@@ -228,10 +213,7 @@ export const FOOTER_COLUMNS: { heading: string; links: { label: string; to: stri
   {
     heading: 'Resources',
     links: [
-      { label: 'Knowledge Base', to: '/learn/knowledge-base' },
-      { label: 'Parent Guide', to: '/learn/parent-guide' },
-      { label: 'Blog', to: '/learn/blog' },
-      { label: 'Webinars', to: '/learn/webinars' },
+      { label: 'Library', to: '/library' },
       { label: 'Resource Directory', to: '/resources' },
       { label: 'Know Your Rights', to: '/rights' },
     ],
@@ -243,7 +225,6 @@ export const FOOTER_COLUMNS: { heading: string; links: { label: string; to: stri
       { label: 'Careers', to: '/careers' },
       { label: 'Contact', to: '/contact' },
       { label: 'Marketplace', to: '/marketplace' },
-      { label: 'Privacy Policy', to: '/privacy' },
     ],
   },
 ]

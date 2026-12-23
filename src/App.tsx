@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { SiteLayout } from '@/layouts/SiteLayout'
 import { AppShell } from '@/layouts/AppShell'
 import { Home } from '@/pages/Home'
@@ -10,18 +10,13 @@ import { Success } from '@/pages/Success'
 import { Assessment } from '@/pages/Assessment'
 import { Rights } from '@/pages/Rights'
 import { Overview } from '@/pages/app/Overview'
-import { Documents } from '@/pages/app/Documents'
 import { Schedule } from '@/pages/app/Schedule'
 import { Messages } from '@/pages/app/Messages'
-import { Progress } from '@/pages/app/Progress'
-import { Billing } from '@/pages/app/Billing'
-import { Settings } from '@/pages/app/Settings'
 import { Services } from '@/pages/Services'
 import { Book } from '@/pages/Book'
 import { About } from '@/pages/About'
 import { Contact } from '@/pages/Contact'
 import { Careers } from '@/pages/Careers'
-import { Learn } from '@/pages/Learn'
 import { Privacy, Terms } from '@/pages/Legal'
 import { AdminShell } from '@/pages/admin/AdminShell'
 import { Dashboard } from '@/pages/admin/Dashboard'
@@ -29,7 +24,9 @@ import { Expenses } from '@/pages/admin/Expenses'
 import { Income } from '@/pages/admin/Income'
 import { Invoices } from '@/pages/admin/Invoices'
 import { Reports } from '@/pages/admin/Reports'
-import { AdminDirectory, AdminLibrary } from '@/pages/admin/Publishing'
+import { Finances } from '@/pages/admin/Finances'
+import { Inbox } from '@/pages/admin/Inbox'
+import { AdminDirectory, AdminLibrary, AdminSessions } from '@/pages/admin/Publishing'
 import { Library } from '@/pages/Library'
 
 export default function App() {
@@ -37,12 +34,16 @@ export default function App() {
     <Routes>
       <Route path="/admin" element={<AdminShell />}>
         <Route index element={<Dashboard />} />
-        <Route path="expenses" element={<Expenses />} />
-        <Route path="income" element={<Income />} />
-        <Route path="invoices" element={<Invoices />} />
-        <Route path="reports" element={<Reports />} />
+        <Route path="finances" element={<Finances />}>
+          <Route index element={<Reports />} />
+          <Route path="income" element={<Income />} />
+          <Route path="expenses" element={<Expenses />} />
+          <Route path="invoices" element={<Invoices />} />
+        </Route>
         <Route path="library" element={<AdminLibrary />} />
         <Route path="directory" element={<AdminDirectory />} />
+        <Route path="sessions" element={<AdminSessions />} />
+        <Route path="messages" element={<Inbox />} />
       </Route>
       <Route element={<SiteLayout />}>
         <Route path="/" element={<Home />} />
@@ -51,7 +52,6 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/careers" element={<Careers />} />
-        <Route path="/learn/:topic" element={<Learn />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/resources" element={<ResourceDirectory />} />
@@ -65,12 +65,9 @@ export default function App() {
         {/* Signed-in area */}
         <Route path="/app" element={<AppShell />}>
           <Route index element={<Overview />} />
-          <Route path="documents" element={<Documents />} />
           <Route path="schedule" element={<Schedule />} />
           <Route path="messages" element={<Messages />} />
-          <Route path="progress" element={<Progress />} />
-          <Route path="billing" element={<Billing />} />
-          <Route path="settings" element={<Settings />} />
+          <Route path="*" element={<Navigate to="/app" replace />} />
         </Route>
       </Route>
     </Routes>

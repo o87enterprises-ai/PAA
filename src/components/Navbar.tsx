@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Bell, User } from '@/lib/icons'
+import { User } from '@/lib/icons'
 import { motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { supabase } from '@/lib/supabase'
 import { useSubscription } from '@/hooks/useSubscription'
@@ -13,7 +13,6 @@ const PRIMARY = [
   { to: '/services', label: 'Services' },
   { to: '/resources', label: 'Resources' },
   { to: '/library', label: 'Library' },
-  { to: '/app', label: 'Dashboard' },
   { to: '/about', label: 'About' },
 ]
 
@@ -25,7 +24,7 @@ const MORE = [
 ]
 
 export function Navbar() {
-  const { signedIn } = useSubscription()
+  const { signedIn, account } = useSubscription()
   const { scrollY } = useScroll()
   const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
@@ -57,13 +56,8 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-3 sm:gap-5">
-          {signedIn && (
-            <Link to="/app/messages" aria-label="Notifications" className="relative text-paper transition-colors duration-300 hover:text-gold">
-              <Bell size={20} strokeWidth={1.6} aria-hidden />
-            </Link>
-          )}
-          <Link to="/app" className="eyebrow hidden items-center gap-2 text-paper transition-colors duration-300 hover:text-gold sm:inline-flex">
-            <User size={16} aria-hidden /> Portal
+          <Link to={account.to} className="eyebrow hidden items-center gap-2 text-paper transition-colors duration-300 hover:text-gold sm:inline-flex">
+            <User size={16} aria-hidden /> {account.label}
           </Link>
           <Link to="/assessment" className={buttonClass('goldSolid', 'px-5 py-2.5')}>
             Get Started
@@ -85,16 +79,17 @@ export function Navbar() {
               </li>
             ))}
             <li>
-              {signedIn ? (
-                <button onClick={() => supabase.auth.signOut()} className="eyebrow text-gold">
+              <Link to={account.to} onClick={() => setOpen(false)} className="eyebrow text-gold">
+                {account.label}
+              </Link>
+            </li>
+            {signedIn && (
+              <li>
+                <button onClick={() => supabase.auth.signOut()} className="eyebrow text-paper/70">
                   Sign out
                 </button>
-              ) : (
-                <Link to="/login" onClick={() => setOpen(false)} className="eyebrow text-gold">
-                  Sign in
-                </Link>
-              )}
-            </li>
+              </li>
+            )}
           </ul>
         </div>
       )}

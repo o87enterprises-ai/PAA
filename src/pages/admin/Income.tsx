@@ -50,7 +50,7 @@ export function Income() {
 
   return (
     <>
-      <Title>Income</Title>
+      <Title>Revenue &amp; donations</Title>
       <p className="mb-6 text-ink-soft">Paid invoices and Stripe payments appear here by themselves. Add donations and other money received below.</p>
       <form
         onSubmit={(e: FormEvent) => {

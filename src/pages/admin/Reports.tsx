@@ -27,6 +27,7 @@ export function Reports() {
     queryFn: async () => (await must(supabase.rpc('books_summary', { from_date: from, to_date: to }))) as SummaryRow[],
   })
   const t = totals(rows)
+  const months = [...new Set(rows.map((r) => r.month))].sort().reverse()
 
   const download = useMutation({
     mutationFn: async () => {
@@ -100,6 +101,22 @@ export function Reports() {
         <span>Net {t.net < 0 ? 'loss' : 'profit'}</span>
         <span>{dollars(t.net)}</span>
       </p>
+
+      <h2 className="mb-4 mt-12 text-2xl">Month by month</h2>
+      <Table head={['Month', 'Revenue', 'Donations', 'Expenses', 'Profit / loss']} empty="Nothing in this period.">
+        {months.map((m) => {
+          const x = totals(rows.filter((r) => r.month === m))
+          return (
+            <tr key={m}>
+              <td>{m}</td>
+              <td>{dollars(x.revenue)}</td>
+              <td>{dollars(x.donation)}</td>
+              <td>{dollars(x.expense)}</td>
+              <td>{dollars(x.net)}</td>
+            </tr>
+          )
+        })}
+      </Table>
     </>
   )
 }

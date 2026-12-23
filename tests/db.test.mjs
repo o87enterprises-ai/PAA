@@ -66,4 +66,27 @@ test('database rules', async () => {
   await denied(`insert into content (title) values ('spam')`)
   await denied(`update profiles set role='admin' where id='${C}'`)
   await denied(`update profiles set subscription_tier='pro' where id='${C}'`)
-})
+
+  // Messages: a family sees and writes only its own thread, and can't pose as the owner or rewrite history
+  const say = (family, fromAdmin, body = 'hi') => `insert into messages (family_id,from_admin,body) values ('${family}',${fromAdmin},'${body}')`
+  await db.exec(say(C, false))
+  await denied(say(C, true))
+  await denied(say(A, false))
+  await denied(`update messages set body='changed'`)
+  await denied(`delete from messages`)
+  await denied(`insert into messages (family_id,body,created_at) values ('${C}','x','2000-01-01')`)
+  await assert.rejects(db.exec(say(C, false, '   ')), /messages_body_check/)
+  await as(A)
+  await db.exec(say(C, true, 'reply'))
+  await db.exec(`insert into sessions (title,starts_at,join_url,audience,published) values
+    ('Class',now(),'https://zoom.example/j/1','members',true), ('Open',now(),null,'public',true), ('Draft',now(),null,'public',false)`)
+  await assert.rejects(db.exec(`insert into sessions (title,starts_at,join_url) values ('x',now(),'https://youtube.com/live/abc')`), /session_youtube_is_public/)
+  await as(C)
+  assert.equal(await count('messages'), 2)
+  assert.equal(await count('sessions'), 2)
+  await denied(`insert into sessions (title,starts_at) values ('spam',now())`)
+  for (let i = 0; i < 29; i++) await db.exec(say(C, false))
+  await assert.rejects(db.exec(say(C, false)), /message_limit/)
+  await as('')
+  assert.equal(await count('messages'), 0)
+  assert.equal(await count('sessions'), 1)})

@@ -1,6 +1,8 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { BrowserRouter, HashRouter } from 'react-router-dom'
+import { DemoBar } from './demo/DemoBar'
+import { installDemo } from './demo/install'
 import { A11yProvider } from './lib/a11y'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import App from './App'
@@ -15,15 +17,20 @@ import { registerSW } from 'virtual:pwa-register'
 
 registerSW({ immediate: true })
 
+// The demo is one file opened from disk, so it routes with the # part of the address
+const Router = import.meta.env.VITE_DEMO ? HashRouter : BrowserRouter
+if (import.meta.env.VITE_DEMO) installDemo()
+
 const queryClient = new QueryClient()
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
       <A11yProvider>
-        <BrowserRouter>
+        <Router>
           <App />
-        </BrowserRouter>
+          {import.meta.env.VITE_DEMO && <DemoBar />}
+        </Router>
       </A11yProvider>
     </QueryClientProvider>
   </React.StrictMode>,
