@@ -12,6 +12,8 @@ const SECTIONS = [
   { to: '/admin/income', label: 'Income' },
   { to: '/admin/invoices', label: 'Invoices' },
   { to: '/admin/reports', label: 'Profit & loss' },
+  { to: '/admin/library', label: 'Library' },
+  { to: '/admin/directory', label: 'Directory' },
 ]
 
 /** Owner area. The database's row security is what protects the data; this only picks what to show. */

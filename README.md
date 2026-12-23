@@ -30,6 +30,16 @@ npm run build
    ```
    The admin area is at `/admin`.
 
+## Free accounts and ads
+
+Anyone can create a free account from the sign-in page. In `/admin`, add directory listings and library
+items. Nothing in the library shows until it is marked published.
+
+For ads, apply for Google AdSense once the site is live with real content, then:
+- set `VITE_ADSENSE_CLIENT` (`ca-pub-...`) and `VITE_ADSENSE_SLOT` in Render and redeploy;
+- add `public/ads.txt` with the line AdSense gives you;
+- keep **Auto ads off** in AdSense, or ads can appear on crisis and admin pages.
+
 ## Stripe (when pricing is decided)
 
 Add a webhook for `https://<ref>.supabase.co/functions/v1/stripe-webhook` with the events

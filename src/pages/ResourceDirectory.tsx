@@ -1,29 +1,25 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
+import { useSubscription } from '@/hooks/useSubscription'
+import { CATEGORIES, STATES } from '@/lib/directory'
+import { AdSlot } from '@/components/AdSlot'
+import { buttonClass } from '@/components/ui/Button'
 import { ResourceCard } from '@/components/ResourceCard'
 import { Library } from '@/lib/icons'
 import { PageHeader } from '@/components/PageHeader'
 import type { Resource } from '@/lib/types'
 
-const CATEGORIES = [
-  { key: 'mental_health', label: 'Mental Health' },
-  { key: 'basic_needs', label: 'Basic Needs' },
-  { key: 'substance_use', label: 'Substance Use' },
-  { key: 'legal_advocacy', label: 'Legal & Advocacy' },
-  { key: 'education', label: 'Education' },
-  { key: 'crisis', label: 'Crisis' },
-]
-
-const STATES = ['CA', 'TX', 'NY', 'FL', 'IL', 'PA', 'OH', 'GA', 'NC', 'MI']
-
 export function ResourceDirectory() {
   const [state, setState] = useState('')
   const [category, setCategory] = useState('')
   const [search, setSearch] = useState('')
+  const { signedIn, loading } = useSubscription()
 
   const { data: resources = [], isLoading, error } = useQuery({
-    queryKey: ['resources', state, category, search],
+    queryKey: ['resources', signedIn, state, category, search],
+    enabled: !loading,
     queryFn: async (): Promise<Resource[]> => {
       let q = supabase.from('resources').select('*').limit(100)
       if (state) q = q.eq('state', state)
@@ -66,7 +62,7 @@ export function ResourceDirectory() {
           <select value={category} onChange={(e) => setCategory(e.target.value)} className="field mt-1">
             <option value="">All categories</option>
             {CATEGORIES.map((c) => (
-              <option key={c.key} value={c.key}>
+              <option key={c.value} value={c.value}>
                 {c.label}
               </option>
             ))}
@@ -77,6 +73,16 @@ export function ResourceDirectory() {
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search…" className="field mt-1 placeholder:text-disabled" />
         </label>
       </div>
+
+      {!loading && !signedIn && (
+        <div className="mt-12 border border-gold/40 bg-paper-warm p-8 text-center">
+          <h2 className="text-2xl">See the full directory with a free account</h2>
+          <p className="mt-2 text-ink-soft">Crisis listings are always open to everyone.</p>
+          <Link to="/login?next=/resources" className={buttonClass('solid', 'mt-6')}>
+            Create free account
+          </Link>
+        </div>
+      )}
 
       <div className="mt-16">
         {isLoading ? (
@@ -90,6 +96,7 @@ export function ResourceDirectory() {
         ) : (
           resources.map((r) => <ResourceCard key={r.id} resource={r} />)
         )}
+        {resources.length > 0 && !resources.some((r) => r.category === 'crisis') && <AdSlot />}
       </div>
       </div>
     </main>

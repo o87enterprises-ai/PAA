@@ -33,7 +33,8 @@ export default defineConfig({
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/.*\.supabase\.co\/rest\/v1\/resources.*/i,
-            handler: 'StaleWhileRevalidate',
+            // Network first: what you see depends on whether you're signed in; cache is the offline fallback
+            handler: 'NetworkFirst',
             options: { cacheName: 'resource-cache', expiration: { maxEntries: 200, maxAgeSeconds: 86400 } },
           },
           {

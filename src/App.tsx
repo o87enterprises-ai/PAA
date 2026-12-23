@@ -29,6 +29,8 @@ import { Expenses } from '@/pages/admin/Expenses'
 import { Income } from '@/pages/admin/Income'
 import { Invoices } from '@/pages/admin/Invoices'
 import { Reports } from '@/pages/admin/Reports'
+import { AdminDirectory, AdminLibrary } from '@/pages/admin/Publishing'
+import { Library } from '@/pages/Library'
 
 export default function App() {
   return (
@@ -39,6 +41,8 @@ export default function App() {
         <Route path="income" element={<Income />} />
         <Route path="invoices" element={<Invoices />} />
         <Route path="reports" element={<Reports />} />
+        <Route path="library" element={<AdminLibrary />} />
+        <Route path="directory" element={<AdminDirectory />} />
       </Route>
       <Route element={<SiteLayout />}>
         <Route path="/" element={<Home />} />
@@ -51,6 +55,7 @@ export default function App() {
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/resources" element={<ResourceDirectory />} />
+        <Route path="/library" element={<Library />} />
         <Route path="/rights" element={<Rights />} />
         <Route path="/assessment" element={<Assessment />} />
         <Route path="/pricing" element={<Pricing />} />

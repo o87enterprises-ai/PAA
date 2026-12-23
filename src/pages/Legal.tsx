@@ -17,6 +17,8 @@ export function Privacy() {
         <p>Details you give us when you request an assessment, book a service, contact us, or use your client portal, such as name, email and case documents.</p>
         <h2>How we use it</h2>
         <p>To provide advocacy services, communicate with you, and run the site. We do not sell your personal information.</p>
+        <h2>Advertising</h2>
+        <p>Free accounts may see ads from Google AdSense. We ask for non-personalized ads; Google may still use cookies to limit repeats and prevent fraud. We do not give advertisers your account details.</p>
         <h2>Your choices</h2>
         <p>You may ask to access, correct or delete your information at any time by contacting {CONTACT.email}.</p>
       </Prose>

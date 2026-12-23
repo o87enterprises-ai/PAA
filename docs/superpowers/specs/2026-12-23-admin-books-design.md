@@ -29,6 +29,13 @@ Accounts are created later, under a separate login for her. Nothing here depends
 
 Not in phase 1: emailing invoices, online invoice payment, Stripe fees, bank sync, tax filing.
 
+## Phase 2 (built)
+- Email-link sign-up creates a free account.
+- Directory needs a free account; crisis listings stay public. Public submissions are turned off.
+- Library managed in admin, each item public or account-only. YouTube links must be public.
+- One non-personalized AdSense slot on the library and directory, free accounts only, not beside crisis content.
+- Paid plans remain stubs until pricing is decided.
+
 ## Later phases (decided direction, not built)
 - **Pricing:** undecided. Tiers stay as stubs.
 - **Video:** YouTube for free videos only (its terms forbid charging for embedded video); Bunny Stream for

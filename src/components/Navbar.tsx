@@ -12,6 +12,7 @@ const PRIMARY = [
   { to: '/', label: 'Home', end: true },
   { to: '/services', label: 'Services' },
   { to: '/resources', label: 'Resources' },
+  { to: '/library', label: 'Library' },
   { to: '/app', label: 'Dashboard' },
   { to: '/about', label: 'About' },
 ]
