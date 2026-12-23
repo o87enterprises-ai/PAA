@@ -1,0 +1,9 @@
+project_id = "parent-advocacy-alliance"
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/**"]
+
+# Stripe calls this without a Supabase login; the function verifies Stripe's signature itself.
+[functions.stripe-webhook]
+verify_jwt = false
